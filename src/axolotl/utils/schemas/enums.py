@@ -11,7 +11,7 @@ if version.parse(torch_version) < version.parse("2.6.0"):
     # unavailable in torch < 2.6
     class TorchIntDType(Enum):
         """Dummy class for import guarding"""
-
+        pass
 else:
 
     class TorchIntDType(Enum):
