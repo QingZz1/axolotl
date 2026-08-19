@@ -1,7 +1,5 @@
 # StableMax integration entry point
 
-import torch
-
 from axolotl.integrations.base import BasePlugin
 
 from .args import StableMaxArgs  # noqa: F401
