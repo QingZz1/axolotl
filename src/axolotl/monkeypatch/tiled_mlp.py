@@ -1,3 +1,5 @@
+"""Tiled MLP monkeypatch implementation for sequence parallelism."""
+
 import math
 
 import torch
