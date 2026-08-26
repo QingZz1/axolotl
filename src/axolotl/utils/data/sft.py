@@ -245,6 +245,30 @@ def _create_placeholder_dataset() -> IterableDataset:
         return load_dataset("csv", data_files=f.name, split="train", streaming=True)
 
 
+def _load_or_create_preprocessed_dataset(
+    cfg: DictDefault, dataset_hash: str, split: str
+) -> Dataset | None:
+    """Try to load the prepared dataset from HuggingFace Hub or disk.
+
+    Args:
+        cfg: Configuration object.
+        dataset_hash: Hash identifying the dataset configuration.
+        split: Dataset split to load.
+
+    Returns:
+        Dataset if found, None otherwise.
+    """
+    # Try loading from hub if push_dataset_to_hub is configured
+    if cfg.push_dataset_to_hub:
+        dataset = _try_load_from_hub(cfg, dataset_hash, split)
+        if dataset is not None:
+            return dataset
+
+    # Attempt to load preprocessed dataset
+    dataset = load_preprocessed_dataset(cfg, dataset_hash)
+    return dataset
+
+
 def _load_tokenized_prepared_datasets(
     tokenizer: PreTrainedTokenizer,
     cfg: DictDefault,
@@ -273,13 +297,7 @@ def _load_tokenized_prepared_datasets(
     )
 
     # Try loading from hub if push_dataset_to_hub is configured
-    dataset = None
-    if cfg.push_dataset_to_hub:
-        dataset = _try_load_from_hub(cfg, dataset_hash, split)
-
-    # If not found on hub, try loading from disk
-    if dataset is None:
-        dataset = load_preprocessed_dataset(cfg, dataset_hash)
+    dataset = _load_or_create_preprocessed_dataset(cfg, dataset_hash, split)
 
     # If not found on disk or skipping prepared dataset, load and process raw datasets
     prompters: list[Prompter | None] = []
