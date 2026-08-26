@@ -281,22 +281,25 @@ class LoRA_MLP(torch.autograd.Function):
         d_down_A = d_down_B = d_up_A = d_up_B = d_gate_A = d_gate_B = None
 
         if down_A is not None:
-            d_down_A = h.t() @ (grad_output @ down_B.t())
-            d_down_B = (down_A.t() @ h.t()) @ grad_output
-            d_down_A *= down_scale
-            d_down_B *= down_scale
+            if h is not None and grad_output is not None and down_B is not None:
+                d_down_A = h.t() @ (grad_output @ down_B.t())
+                d_down_B = (down_A.t() @ h.t()) @ grad_output
+                d_down_A *= down_scale
+                d_down_B *= down_scale
 
         if up_A is not None:
-            d_up_A = X.t() @ (grad_up @ up_B.t())
-            d_up_B = (up_A.t() @ X.t()) @ grad_up
-            d_up_A *= up_scale
-            d_up_B *= up_scale
+            if X is not None and grad_up is not None and up_B is not None:
+                d_up_A = X.t() @ (grad_up @ up_B.t())
+                d_up_B = (up_A.t() @ X.t()) @ grad_up
+                d_up_A *= up_scale
+                d_up_B *= up_scale
 
         if gate_A is not None:
-            d_gate_A = X.t() @ (grad_gate @ gate_B.t())
-            d_gate_B = (gate_A.t() @ X.t()) @ grad_gate
-            d_gate_A *= gate_scale
-            d_gate_B *= gate_scale
+            if X is not None and grad_gate is not None and gate_B is not None:
+                d_gate_A = X.t() @ (grad_gate @ gate_B.t())
+                d_gate_B = (gate_A.t() @ X.t()) @ grad_gate
+                d_gate_A *= gate_scale
+                d_gate_B *= gate_scale
 
         # Compute input gradients
         dX = torch.zeros_like(X) if ctx.needs_input_grad[0] else None
