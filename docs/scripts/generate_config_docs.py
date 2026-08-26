@@ -56,6 +56,8 @@ class QuartoGenerator:
                     return ast.unparse(node.annotation)
 
         return "unknown"
+
+    def _format_field_type(self, field_info: dict[str, Any]) -> str:
         """Format field type information in a readable way."""
         # Handle fallback case where we only have basic info
         if field_info.get("type") == "unknown":
@@ -326,6 +328,11 @@ class QuartoGenerator:
 
         # Extract field groups from source code
         field_groups = self._extract_field_groups_from_source(model_class)
+
+        # Process fields with proper type formatting
+        for field_name in properties:
+            field_info = properties[field_name]
+            properties[field_name]["type"] = self._format_field_type(field_info)
 
         # Start building QMD content
         qmd_lines = [
