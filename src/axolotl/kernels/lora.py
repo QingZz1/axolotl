@@ -132,7 +132,7 @@ class LoRA_MLP(torch.autograd.Function):
         down_B: torch.Tensor | None,
         down_scale: float,
         activation_fn: Callable,
-        activation_fn_backward: Callable,
+        activation_fn_backward: Callable[..., tuple[torch.Tensor, torch.Tensor, torch.Tensor]],
         inplace: bool | None = True,
     ) -> torch.Tensor:
         """
@@ -157,7 +157,7 @@ class LoRA_MLP(torch.autograd.Function):
             down_B: Down-projection LoRA B matrix
             down_scale: Down-projection LoRA scale
             activation_fn: Forward activation function
-            activation_fn_backward: Backward activation function
+            activation_fn_backward: Backward activation function returning (h, grad_gate, grad_up)
             inplace: Whether to perform operations in-place
 
         Returns:
