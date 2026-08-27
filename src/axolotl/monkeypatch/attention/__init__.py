@@ -4,6 +4,10 @@ attention module for attention monkeypatches
 
 from transformers.integrations.flash_attention import flash_attention_forward
 
+# pylint: disable=unused-import
+# flake8: noqa
+from . import ring_attn
+
 
 def patch_xformers_attn_over_fa2():
     from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
