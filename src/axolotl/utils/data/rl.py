@@ -308,7 +308,7 @@ def _load_or_create_dataset_split(
     if dataset is None:
         dataset = load_preprocessed_dataset(cfg, dataset_hash)
 
-    # Otherwise, load it
+    # If not found on disk or skipping prepared dataset, load and process raw datasets
     if dataset is None:
         dataset = _load_split(cfg, split=split)
 
