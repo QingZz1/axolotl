@@ -27,7 +27,7 @@ class TestPreprocess:
                         "split": "train[:10%]",
                     },
                 ],
-                "num_epochs": 1,
+                "num_epochs": 1,  # pylint: disable=duplicate-code
                 "micro_batch_size": 2,
                 "gradient_accumulation_steps": 1,
                 "output_dir": temp_dir,
