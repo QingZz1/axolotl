@@ -37,14 +37,12 @@ einops
 colorama
 numba
 numpy>=1.24.4,<=2.0.1
-
-# qlora things
-evaluate==0.4.1
 scipy
 scikit-learn==1.4.2
 nvidia-ml-py==12.560.30
 art
 tensorboard
+torchmetrics
 python-dotenv==1.0.1
 
 # remote filesystems
