@@ -486,6 +486,7 @@ def calculate_total_num_steps(cfg, train_dataset, update=True):
                     * cfg.num_epochs
                     * cfg.sequence_parallel_degree
                     * cfg.tensor_parallel_size
+                    * 1.0
                 )
             )
             if cfg.dataloader_drop_last:
