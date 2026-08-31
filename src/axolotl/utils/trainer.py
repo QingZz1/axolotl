@@ -355,7 +355,6 @@ def process_datasets_for_packing(cfg, train_dataset, eval_dataset):
         train_dataset = train_dataset.map(
             add_position_ids,
             batched=True,
-            **filter_map_kwargs,
             **drop_long_kwargs,
         )
         if cfg.eval_sample_packing:
