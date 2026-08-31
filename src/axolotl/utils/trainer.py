@@ -9,6 +9,8 @@ from functools import partial
 from typing import List, Optional
 
 import numpy as np
+import torch.cuda
+from datasets import IterableDataset, disable_caching, enable_caching
 import torch
 import torch.cuda
 from accelerate.logging import get_logger
@@ -20,6 +22,7 @@ from axolotl.monkeypatch.trainer_eval_guard import patch_evaluation_loop_for_fsd
 from axolotl.utils.distributed import reduce_and_broadcast
 from axolotl.utils.environment import check_cuda_p2p_ib_support
 from axolotl.utils.samplers import MultipackBatchSampler, get_dataset_lengths
+from accelerate.logging import get_logger
 
 LOG = get_logger(__name__)
 
