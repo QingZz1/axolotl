@@ -12,6 +12,12 @@ def default(
     ds_cfg = cfg["datasets"][dataset_idx]
     ds_cfg = handle_legacy_message_fields_logic(ds_cfg)
 
+    # Check if the dataset is a chat template
+    if ds_cfg.get("chat_template"):
+        # Remove columns with messages
+        if ds_cfg.get("messages"):
+            ds_cfg["messages"] = []
+
     chat_template_choice, chat_template_jinja = extract_chat_template_args(
         cfg=cfg, ds_cfg=ds_cfg
     )
