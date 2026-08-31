@@ -6,7 +6,7 @@ from shutil import copyfile
 from typing import TYPE_CHECKING, Optional
 
 import numpy as np
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, logging
 from mistral_common.tokens.tokenizers.mistral import (
     MistralTokenizer as _MistralTokenizer,
 )
@@ -16,8 +16,6 @@ from mistral_common.tokens.tokenizers.tekken import (
 )
 from torch import Tensor
 from transformers.utils import PaddingStrategy
-
-from axolotl.utils.collators.core import IGNORE_INDEX
 
 if TYPE_CHECKING:
     from mistral_common.protocol.instruct.request import ChatCompletionRequest
@@ -66,9 +64,7 @@ class HFMistralTokenizer:
         is_tekken = isinstance(tokenizer_, Tekkenizer)
         if is_tekken:
             # Check if special token policy private API is available
-            assert hasattr(
-                tokenizer_, "_special_token_policy"
-            ), "Special token policy not found in mistral-common tokenizer"
+            assert hasattr(tokenizer_, "_special_token_policy"), "Special token policy not found in mistral-common tokenizer"
             tokenizer_._special_token_policy = SpecialTokenPolicy.KEEP  # type: ignore  # pylint: disable=protected-access
         else:
             raise NotImplementedError(f"Tokenizer {path_or_repo_id} not supported yet")
