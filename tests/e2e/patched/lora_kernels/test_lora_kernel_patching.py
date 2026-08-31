@@ -46,6 +46,10 @@ MODEL_CONFIGS = [
     {
         "name": "HuggingFaceTB/SmolLM2-135M",
         "expected_activation": apply_lora_mlp_swiglu,
+        "dtype": torch.float16,
+    },
+    {
+        "name": "HuggingFaceTB/SmolLM2-360M",
         "dtype": torch.float32,
     },
     {
