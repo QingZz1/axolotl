@@ -300,10 +300,10 @@ class QuartoGenerator:
             for field_name, field_info in model_class.model_fields.items():
                 # Extract description from json_schema_extra or field info
                 description = ""
-                if (
-                    hasattr(field_info, "json_schema_extra")
-                    and field_info.json_schema_extra
-                ):
+                if callable(field_info):
+                    # Handle callable fields (e.g., computed fields)
+                    continue
+                if hasattr(field_info, "json_schema_extra") and field_info.json_schema_extra:
                     description = field_info.json_schema_extra.get("description", "")
                 elif hasattr(field_info, "description") and field_info.description:
                     description = field_info.description
