@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Dict, Optional
 
 import torch
-from datasets import Dataset
+from datasets import Dataset, load_dataset
 from transformers.trainer import Trainer
 
 from axolotl.train import (
