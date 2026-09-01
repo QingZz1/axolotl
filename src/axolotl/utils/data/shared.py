@@ -99,6 +99,46 @@ def load_dataset_with_config(
     Args:
         dataset_config: Single dataset config.
         use_auth_token: Whether to use HF auth token.
+
+    Returns:
+        Loaded dataset.
+
+    """
+    if not streaming:
+        dataset = load_dataset(
+            dataset_config["path"],
+            data_files=dataset_config.get("data_files"),
+            split=dataset_config.get("split", "train"),
+            trust_remote_code=dataset_config.get("trust_remote_code", False),
+            streaming=False,
+            **dataset_config.get("dataset_kwargs", {}),
+        )
+    else:
+        dataset = load_dataset(
+            dataset_config["path"],
+            data_files=dataset_config.get("data_files"),
+            split=dataset_config.get("split", "train"),
+            trust_remote_code=dataset_config.get("trust_remote_code", False),
+            streaming=True,
+            **dataset_config.get("dataset_kwargs", {}),
+        )
+
+    if dataset_config.get("use_auth_token"):
+        dataset = dataset.with_format("torch")
+
+    return dataset
+
+
+def load_dataset_with_config(
+    dataset_config: DictDefault, use_auth_token: bool, streaming: bool = False
+) -> Dataset | IterableDataset:
+    """Load a dataset from a config. Handles datasets that are stored locally, in the
+    HuggingFace Hub, in a remote filesystem (S3, GCS, Azure, OCI), a URL, or
+    `data_files`.
+
+    Args:
+        dataset_config: Single dataset config.
+        use_auth_token: Whether to use HF auth token.
         streaming: Whether to stream the dataset.
 
     Returns:
