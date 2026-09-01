@@ -19,8 +19,6 @@ from axolotl.monkeypatch.utils import get_cu_seqlens_from_pos_ids
 from axolotl.utils.schemas.enums import RingAttnFunc
 
 LOG = get_logger(__name__)
-
-
 RING_ATTN_GROUP = None
 
 ORIGINAL_PREPARE_DATALOADER_CODE = """            submesh_fsdp_size = 1
