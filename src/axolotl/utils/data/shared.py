@@ -13,6 +13,9 @@ from huggingface_hub.errors import (
     RevisionNotFoundError,
 )
 
+from huggingface_hub.utils import local_entry_not_found
+
+
 from axolotl.utils.dict import DictDefault
 
 
@@ -31,6 +34,8 @@ def get_ds_type(config_dataset: DictDefault):
         ds_type = "csv"
     elif ".txt" in config_dataset.path:
         ds_type = "text"
+    else:
+        ds_type = "raw"
     return ds_type
 
 
