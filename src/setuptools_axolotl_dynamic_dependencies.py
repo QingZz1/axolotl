@@ -65,6 +65,9 @@ def parse_requirements():
                 else:
                     _install_requires.append("xformers==0.0.28.post3")
                 _install_requires.pop(_install_requires.index(autoawq_version))
+            elif (major, minor) >= (2, 8):
+                # torch 2.8+ has xformers compatibility issues, remove xformers
+                _install_requires.pop(_install_requires.index(xformers_version))
             elif (major, minor) >= (2, 4):
                 if patch == 0:
                     _install_requires.pop(_install_requires.index(xformers_version))
