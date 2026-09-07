@@ -15,6 +15,7 @@ class TestPreprocess:
 
     def test_w_deepspeed(self, temp_dir):
         """make sure preproces doesn't choke when using deepspeed in the config"""
+        # pylint: disable=too-many-boolean-expressions, R0801
         cfg = DictDefault(
             {
                 "base_model": "Qwen/Qwen2.5-0.5B",
