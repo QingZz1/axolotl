@@ -17,27 +17,19 @@ ORIGINAL_QKV_CODE = """
     query_states = self.q_proj(hidden_states)
     key_states = self.k_proj(hidden_states)
     value_states = self.v_proj(hidden_states)
-""".lstrip(
-    "\n"
-)
+""".lstrip("\n")
 
 PATCHED_QKV_CODE = """
     query_states, key_states, value_states = self.apply_qkv(self, hidden_states)
-""".lstrip(
-    "\n"
-)
+""".lstrip("\n")
 
 ORIGINAL_O_CODE = """
     attn_output = self.o_proj(attn_output)
-""".lstrip(
-    "\n"
-)
+""".lstrip("\n")
 
 PATCHED_O_CODE = """
     attn_output = self.apply_o(self, attn_output)
-""".lstrip(
-    "\n"
-)
+""".lstrip("\n")
 
 
 def original_apply_qkv(self, hidden_states):
