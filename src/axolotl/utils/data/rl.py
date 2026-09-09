@@ -1,5 +1,6 @@
 """Data handling specific to RL trainers."""
 
+# pylint: disable=R0801
 import inspect
 import os
 from functools import partial
@@ -311,5 +312,8 @@ def _load_or_create_dataset_split(
     # Otherwise, load it
     if dataset is None:
         dataset = _load_split(cfg, split=split)
+
+    # pylint: disable=R0801 - This pattern is duplicated in sft.py for similar loading logic
+    # The duplication is intentional as both modules need this loading flow with different downstream handling
 
     return dataset
