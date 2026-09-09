@@ -13,7 +13,11 @@ repos:
 -   repo: https://github.com/psf/black
     rev: 25.1.0
     hooks:
-    -   id: black
+      - id: black
+        exclude: (?x)^
+          (?:(?:tests?|spec)s?/.*\.py$)  # Exclude test files
+          | (?:(?:docs/.*\.qmd$))  # Exclude R Markdown files
+          | (?:(?:docs/.*\.md$))  # Exclude Markdown files
 -   repo: https://github.com/pycqa/isort
     rev: 6.0.1
     hooks:
