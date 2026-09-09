@@ -12,6 +12,10 @@ if version.parse(torch_version) < version.parse("2.6.0"):
     class TorchIntDType(Enum):
         """Dummy class for import guarding"""
 
+        int8 = "int8"
+        int4 = "int4"
+        uint4 = "uint4"
+
 else:
 
     class TorchIntDType(Enum):
