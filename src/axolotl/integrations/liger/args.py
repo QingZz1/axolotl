@@ -15,6 +15,7 @@
 """
 Module for handling LIGER input arguments.
 """
+
 import logging
 from typing import Optional
 
